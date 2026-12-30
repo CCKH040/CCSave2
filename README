@@ -1,0 +1,39 @@
+--[[
+	Thank you for using CCSave Instance [https://<scrubbed-url-domain>/qckHumfRSQ]
+
+	ServerStorage, ServerScriptService and server-only Script source cannot be saved from a normal client because it is not replicated.
+
+	Images, meshes, textures, sounds etc. failed to load or look invisible? Those assets may be private. See https://<scrubbed-url-domain>/kartFr/Asset-Reuploader or similar; only use assets you are authorized to access.
+
+	Player doesn't spawn? Review the scripts in StarterPlayer, then run game:GetService("Players").CharacterAutoLoads = true
+	Use "Play Here" instead of "Play" to spawn where your Camera is.
+
+	Chat broken? Review TextChatService/Chat. In a copy of your place, you can try:
+	game:GetService("Chat"):ClearAllChildren()
+	game:GetService("TextChatService"):ClearAllChildren()
+
+	Union/MeshPart collisions broken? Run this in the Studio Command Bar:
+
+	local C = game:GetService("CoreGui")
+	local E = Enum.CollisionFidelity:GetEnumItems()
+	local O = {}
+
+	for _, v in game:GetDescendants() do
+		if v:IsA("TriangleMeshPart") and not v:IsDescendantOf(C) then
+			local c = v.CollisionFidelity
+			O[v] = c
+			v.CollisionFidelity = E[1] ~= c and E[1] or E[2]
+		end
+	end
+
+	for v, c in O do
+		v.CollisionFidelity = c
+	end
+	print("Done")
+
+	Camera stuck? Run this in the Studio Command Bar:
+
+	workspace.CurrentCamera.CameraType = Enum.CameraType.Fixed
+
+	Or destroy the Camera.
+]]
