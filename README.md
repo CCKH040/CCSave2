@@ -1,17 +1,25 @@
 # CCSave2
 
-CCSave2 is a work-in-progress Roblox map export project.
+Experimental executor-side export controller for **authorized** Roblox place archiving.
 
-## Important: whole-map coverage
+## Status
 
-A client-side executor cannot guarantee a complete map when Roblox StreamingEnabled leaves regions unloaded or the server does not replicate objects. The exporter must report incomplete or unverifiable coverage rather than claiming a successful full-map save.
+**Early prototype, not a verified whole-map saver.** The initial UI invokes an existing compatible `saveinstance` implementation. It does not include its own serializer, decompiler, terrain voxel encoder, or file writer. It does not download unreviewed scripts.
 
-## Planned modules
+### How to use
 
-- Instance inventory and serializer
-- Terrain capture
-- Streaming diagnostics
-- Export validation and logs
-- Settings and progress UI
+Load `src/Main.luau` in an executor after installing a trusted, compatible `saveinstance` function. The script expects either a global `saveinstance` or `getgenv().saveinstance`. Compatibility varies by executor and exporter; the `SaveTerrain` option may not be supported by every implementation.
 
-The project is not yet a working exporter. Upstream project code must be reviewed for license compliance before reuse.
+### Completeness warning
+
+A client can only export objects and terrain data it can access. `RequestStreamAroundAsync` requests content near a position, **not the whole world**. Server-only objects, non-replicated scripts and distant unloaded regions may be missing. Never interpret a successful exporter return as proof of a complete map.
+
+### Roadmap
+
+- Pluggable exporter interface with capability detection
+- Streaming coverage checklist and region-by-region progress
+- Terrain/union/mesh regression test fixtures
+- Output verification and missing-content manifest
+- Cancel support and more accessible UI
+
+Use only for content you own or have permission to archive. Respect upstream licenses and credits if integrating third-party code.
