@@ -3,8 +3,7 @@ local M={}
 M.Credit='-- Saved by CCSave Instance https://<scrubbed-url-domain>/qckHumfRSQ'
 M.ServerNotice='-- [FilteringEnabled] Server Scripts are IMPOSSIBLE to save'
 M.DecompileOff='-- Script decompilation was turned off'
--- kind: 'server' or 'client'; path: instance full path; durationMs: measured elapsed milliseconds.
--- Never invent a duration. If unavailable, mark it unavailable.
+-- kind: 'server' or 'client'; path: actual script path; durationMs: measured duration in milliseconds.
 function M.ScriptSource(kind,decompile,source,path,durationMs)
  if kind=='server' then return M.Credit..'\n'..M.ServerNotice end
  if not decompile then return M.Credit..'\n'..M.DecompileOff end
@@ -12,8 +11,8 @@ function M.ScriptSource(kind,decompile,source,path,durationMs)
  local timing='unavailable'
  if type(durationMs)=='number' and durationMs>=0 and durationMs<math.huge then timing=string.format('%.2f ms',durationMs) end
  local header=M.Credit..'\n-- Script path: '..safePath..'\n-- Decompile time: '..timing
- if type(source)=='string' and source~='' then return header..'\n'..source end
- return header..'\n-- Script source unavailable'
+ if type(source)=='string' and source~='' then return header..'\n\n'..source end
+ return header..'\n\n-- Script source unavailable'
 end
 function M.DefaultFilename(placeId,placeName)
  local id=tostring(placeId or 0):gsub('[^%d]','')
